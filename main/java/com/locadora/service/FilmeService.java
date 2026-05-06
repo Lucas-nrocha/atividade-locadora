@@ -1,7 +1,7 @@
 package com.locadora.service;
 
-import com.locadora.dto.FilmeRequestDTO;
-import com.locadora.dto.FilmeResponseDTO;
+import com.locadora.dto.filme.FilmeRequestDTO;
+import com.locadora.dto.filme.FilmeResponseDTO;
 import com.locadora.model.Filme;
 import com.locadora.repository.FilmeRepository;
 import jakarta.transaction.Transactional;
@@ -32,29 +32,6 @@ public class FilmeService {
 
     public List<FilmeResponseDTO> listAll() {
         return repository.findAll().stream().map(this::toResponse).collect(Collectors.toList());
-    }
-
-    public Optional<FilmeResponseDTO> findById(Long id) {
-        return repository.findById(id).map(this::toResponse);
-    }
-
-    @Transactional
-    public Optional<FilmeResponseDTO> update(Long id, FilmeRequestDTO req) {
-        return repository.findById(id).map(existing -> {
-            existing.setTitulo(req.getTitulo());
-            existing.setGenero(req.getGenero());
-            existing.setDiretor(req.getDiretor());
-            Filme saved = repository.save(existing);
-            return toResponse(saved);
-        });
-    }
-
-    @Transactional
-    public boolean delete(Long id) {
-        return repository.findById(id).map(existing -> {
-            repository.delete(existing);
-            return true;
-        }).orElse(false);
     }
 
     public boolean existsByTitulo(String titulo) {

@@ -1,7 +1,7 @@
 package com.locadora.controller;
 
-import com.locadora.dto.LocacaoRequestDTO;
-import com.locadora.dto.LocacaoResponseDTO;
+import com.locadora.dto.locacao.LocacaoRequestDTO;
+import com.locadora.dto.locacao.LocacaoResponseDTO;
 import com.locadora.model.Cliente;
 import com.locadora.model.Filme;
 import com.locadora.model.Locacao;
@@ -75,15 +75,6 @@ public class LocacaoController {
         return ResponseEntity.ok(lista);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<?> buscarPorId(@PathVariable Long id) {
-        var maybe = locacaoService.findById(id);
-        if (maybe.isEmpty()) {
-            return ResponseEntity.status(404).body(Map.of("erro", "Locação não encontrada com id: " + id));
-        }
-        return ResponseEntity.ok(toResponse(maybe.get()));
-    }
-
     @PutMapping("/{id}/devolver")
     public ResponseEntity<?> devolver(@PathVariable Long id) {
         var maybe = locacaoService.findById(id);
@@ -100,16 +91,6 @@ public class LocacaoController {
         loc.setDataDevolucao(LocalDate.now());
         Locacao saved = locacaoService.save(loc);
         return ResponseEntity.ok(toResponse(saved));
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
-        var maybe = locacaoService.findById(id);
-        if (maybe.isEmpty()) {
-            return ResponseEntity.status(404).body(Map.of("erro", "Locação não encontrada com id: " + id));
-        }
-        locacaoService.delete(maybe.get());
-        return ResponseEntity.noContent().build();
     }
 
     private LocacaoResponseDTO toResponse(Locacao l) {

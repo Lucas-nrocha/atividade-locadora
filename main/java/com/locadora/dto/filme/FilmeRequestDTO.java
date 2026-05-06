@@ -1,4 +1,4 @@
-package com.locadora.dto;
+package com.locadora.dto.filme;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

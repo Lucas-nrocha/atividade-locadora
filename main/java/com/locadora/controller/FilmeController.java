@@ -1,7 +1,7 @@
 package com.locadora.controller;
 
-import com.locadora.dto.FilmeRequestDTO;
-import com.locadora.dto.FilmeResponseDTO;
+import com.locadora.dto.filme.FilmeRequestDTO;
+import com.locadora.dto.filme.FilmeResponseDTO;
 import com.locadora.service.FilmeService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -34,41 +34,4 @@ public class FilmeController {
         return ResponseEntity.ok(service.listAll());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<?> buscar(@PathVariable Long id) {
-        var maybe = service.findById(id);
-        if (maybe.isEmpty()) {
-            return ResponseEntity.status(404).body(Map.of("erro", "Filme não encontrado com id: " + id));
-        }
-        return ResponseEntity.ok(maybe.get());
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<?> atualizar(@PathVariable Long id, @Valid @RequestBody FilmeRequestDTO request) {
-        // se alterar título e já existir outro com esse título -> 409 conflito
-        if (service.existsByTitulo(request.getTitulo())) {
-            var maybeCurrent = service.findById(id);
-            if (maybeCurrent.isPresent()) {
-                FilmeResponseDTO current = maybeCurrent.get();
-                if (!current.getTitulo().equalsIgnoreCase(request.getTitulo())) {
-                    return ResponseEntity.status(409).body(Map.of("erro", "Outro filme com este título já existe"));
-                }
-            }
-        }
-
-        var updated = service.update(id, request);
-        if (updated.isEmpty()) {
-            return ResponseEntity.status(404).body(Map.of("erro", "Filme não encontrado com id: " + id));
-        }
-        return ResponseEntity.ok(updated.get());
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletar(@PathVariable Long id) {
-        boolean deleted = service.delete(id);
-        if (!deleted) {
-            return ResponseEntity.status(404).body(Map.of("erro", "Filme não encontrado com id: " + id));
-        }
-        return ResponseEntity.ok(Map.of("mensagem", "Filme deletado com sucesso"));
-    }
 }

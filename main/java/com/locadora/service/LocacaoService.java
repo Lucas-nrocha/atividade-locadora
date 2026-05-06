@@ -30,12 +30,4 @@ public class LocacaoService {
         return repository.findById(id);
     }
 
-    @Transactional
-    public void delete(Locacao l) {
-        repository.delete(l);
-    }
-
-    public boolean existsByFilmeAndDevolvidoFalse(com.locadora.model.Filme filme) {
-        return repository.existsByFilmeAndDevolvidoFalse(filme);
-    }
 }

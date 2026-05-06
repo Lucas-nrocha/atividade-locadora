@@ -1,4 +1,4 @@
-package com.locadora.dto;
+package com.locadora.dto.filme;
 
 public class FilmeResponseDTO {
 
