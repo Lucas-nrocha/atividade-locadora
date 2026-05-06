@@ -15,13 +15,6 @@ public class ClienteRequestDTO {
     @Size(max = 200, message = "Email tem tamanho máximo de 200 caracteres")
     private String email;
 
-    public ClienteRequestDTO() {}
-
-    public ClienteRequestDTO(String nome, String email) {
-        this.nome = nome;
-        this.email = email;
-    }
-
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
 
